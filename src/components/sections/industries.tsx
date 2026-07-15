@@ -3,11 +3,24 @@
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { GrainLayer } from "@/components/atmosphere/grain-layer";
+import { AmbientLight } from "@/components/atmosphere/ambient-light";
 import { INDUSTRIES } from "@/lib/constants";
+
+// ── Atmosphere: Open Space ─────────────────────────────────────
+const IndustriesAtmosphere = () => (
+  <>
+    {/* Very fine grain — breathable */}
+    <GrainLayer opacity={0.02} blendMode="soft-light" frequency={0.88} />
+
+    {/* Single centered warm glow behind the pill cloud */}
+    <AmbientLight color="orange" size={650} opacity={0.026} top="50%" left="50%" />
+  </>
+);
 
 export function Industries() {
   return (
-    <SectionWrapper id="industries">
+    <SectionWrapper id="industries" atmosphere={<IndustriesAtmosphere />}>
       <RevealOnScroll>
         <SectionHeading
           title="Industries We Serve"

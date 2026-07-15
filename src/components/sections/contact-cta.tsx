@@ -11,12 +11,82 @@ import { MagneticButton } from "@/components/ui/magnetic-button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { GrainLayer } from "@/components/atmosphere/grain-layer";
+import { AmbientLight } from "@/components/atmosphere/ambient-light";
+import { GlassPanel } from "@/components/atmosphere/glass-panel";
 import { contactFormSchema, type ContactFormData } from "@/lib/validations";
 import { CONTACT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
+// ── Atmosphere: Warm Invitation ────────────────────────────────
+const ContactAtmosphere = () => (
+  <>
+    {/* Editorial texture — premium tactile quality */}
+    <GrainLayer opacity={0.038} blendMode="soft-light" frequency={0.72} octaves={3} />
+
+    {/* Primary warm orange — larger, breathing — invites action */}
+    <AmbientLight
+      color="orange"
+      size={820}
+      opacity={0.045}
+      top="45%"
+      left="35%"
+      breathe
+    />
+
+    {/* Muted magenta accent — upper right */}
+    <AmbientLight color="magenta" size={520} opacity={0.022} top="10%" right="8%" />
+
+    {/* Glass panel behind form — atmospheric depth, logo shard shape */}
+    <GlassPanel
+      shape="shard"
+      tint="warm"
+      opacity={0.01}
+      blur={75}
+      animate="b"
+      className="absolute"
+      style={{
+        top: "20%",
+        right: "-4%",
+        width: "clamp(240px, 28vw, 420px)",
+        height: "clamp(360px, 55vh, 560px)",
+      }}
+    />
+
+    {/* Flowing ribbon connector — bridges the two-column layout */}
+    <div
+      className="atm-drift-a absolute"
+      style={{
+        top: "30%",
+        left: "30%",
+        width: "clamp(200px, 35vw, 500px)",
+        height: "clamp(100px, 16vh, 220px)",
+        filter: "blur(80px)",
+        opacity: 0.026,
+      }}
+    >
+      <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "100%", overflow: "visible" }}>
+        <path
+          d="M0,160 C100,80 200,40 300,60 C400,80 500,140 600,100 L600,220 L0,220 Z"
+          fill="rgba(255, 122, 69, 1)"
+        />
+      </svg>
+    </div>
+
+    {/* Top architectural line */}
+    <div
+      className="absolute inset-x-0 top-0 h-px"
+      style={{
+        background:
+          "linear-gradient(90deg, transparent 5%, rgba(255, 130, 60, 0.08) 30%, rgba(255,255,255,0.04) 50%, rgba(255, 130, 60, 0.08) 70%, transparent 95%)",
+      }}
+    />
+  </>
+);
+
 export function ContactCTA() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -28,16 +98,33 @@ export function ContactCTA() {
   });
 
   const onSubmit = async (data: ContactFormData) => {
-    // For now, log the data. Replace with form service (Formspree, Web3Forms, etc.)
-    console.log("Form submitted:", data);
-    // Simulate submission delay
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSubmitted(true);
-    reset();
+    try {
+      setSubmitError(null);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Something went wrong. Please try again.");
+      }
+
+      setIsSubmitted(true);
+      reset();
+    } catch (err: any) {
+      console.error("Submission error:", err);
+      setSubmitError(err.message || "Failed to submit. Please check your internet connection and try again.");
+    }
   };
 
+
   return (
-    <SectionWrapper id="contact" noise>
+    <SectionWrapper id="contact" atmosphere={<ContactAtmosphere />}>
       <RevealOnScroll>
         <SectionHeading
           title="Let's Build Your Brand"
@@ -50,7 +137,6 @@ export function ContactCTA() {
           {/* Contact Info */}
           <RevealOnScroll animation="fade-in" delay={0.1} className="lg:col-span-2">
             <div className="space-y-8">
-              {/* Primary CTA */}
               <div className="rounded-2xl border border-white/[0.06] bg-bg-secondary p-7">
                 <h3 className="text-lg font-semibold text-text-primary">
                   Book a Free Strategy Call
@@ -70,7 +156,6 @@ export function ContactCTA() {
                 </div>
               </div>
 
-              {/* Direct Contact */}
               <div className="space-y-4">
                 <h3 className="text-xs font-medium uppercase tracking-[0.15em] text-text-muted">
                   Or reach out directly
@@ -128,7 +213,6 @@ export function ContactCTA() {
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    {/* Name */}
                     <div className="space-y-2">
                       <Label htmlFor="name">
                         Name <span className="text-accent-orange">*</span>
@@ -147,8 +231,6 @@ export function ContactCTA() {
                         </p>
                       )}
                     </div>
-
-                    {/* Email */}
                     <div className="space-y-2">
                       <Label htmlFor="email">
                         Email <span className="text-accent-orange">*</span>
@@ -171,7 +253,6 @@ export function ContactCTA() {
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
-                    {/* Phone */}
                     <div className="space-y-2">
                       <Label htmlFor="phone">Phone</Label>
                       <Input
@@ -189,8 +270,6 @@ export function ContactCTA() {
                         </p>
                       )}
                     </div>
-
-                    {/* Company */}
                     <div className="space-y-2">
                       <Label htmlFor="company">Company</Label>
                       <Input
@@ -202,7 +281,6 @@ export function ContactCTA() {
                     </div>
                   </div>
 
-                  {/* Message */}
                   <div className="space-y-2">
                     <Label htmlFor="message">
                       Message <span className="text-accent-orange">*</span>
@@ -223,7 +301,12 @@ export function ContactCTA() {
                     )}
                   </div>
 
-                  {/* Submit */}
+                  {submitError && (
+                    <div className="rounded-xl border border-accent-orange/20 bg-accent-orange/5 p-4 text-sm text-accent-orange" role="alert">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmitting}

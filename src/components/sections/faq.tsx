@@ -3,6 +3,8 @@
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { GrainLayer } from "@/components/atmosphere/grain-layer";
+import { AmbientLight } from "@/components/atmosphere/ambient-light";
 import {
   Accordion,
   AccordionItem,
@@ -11,9 +13,27 @@ import {
 } from "@/components/ui/accordion";
 import { FAQ_ITEMS } from "@/lib/constants";
 
+// ── Atmosphere: Clean Knowledge ────────────────────────────────
+const FAQAtmosphere = () => (
+  <>
+    {/* Minimal grain — clarity over richness */}
+    <GrainLayer opacity={0.02} blendMode="soft-light" frequency={0.84} />
+
+    {/* Single soft violet glow — gentle depth, not warmth */}
+    <AmbientLight color="violet" size={600} opacity={0.022} top="30%" left="50%" />
+  </>
+);
+
 export function FAQ() {
   return (
-    <SectionWrapper id="faq">
+    <SectionWrapper
+      id="faq"
+      className="z-10"
+      style={{
+        background: "linear-gradient(to bottom, transparent 0%, #080808 20%, #080808 80%, transparent 100%)",
+      }}
+      atmosphere={<FAQAtmosphere />}
+    >
       <RevealOnScroll>
         <SectionHeading
           title="Frequently Asked Questions"

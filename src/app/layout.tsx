@@ -5,6 +5,7 @@ import { spaceGrotesk, inter, ibmPlexSans } from "@/lib/fonts";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { CursorSpotlight } from "@/components/ui/cursor-spotlight";
+import { PersistentBackground } from "@/components/ui/persistent-background";
 
 export const metadata: Metadata = {
   title: "Arthix Media Works — Social Media Marketing & Branding Agency",
@@ -81,6 +82,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <PersistentBackground />
         <CursorSpotlight />
         <Navbar />
         <main id="main-content">{children}</main>

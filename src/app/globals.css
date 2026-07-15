@@ -199,6 +199,26 @@
   100% { transform: translateY(-60px) translateX(8px); opacity: 0; }
 }
 
+/* Animated film grain keyframes — random translation offset to simulate flicker */
+@keyframes animated-grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-0.5%, -0.8%); }
+  20% { transform: translate(-1.5%, 0.5%); }
+  30% { transform: translate(0.8%, -1.8%); }
+  40% { transform: translate(-0.8%, 2.2%); }
+  50% { transform: translate(-1.2%, 0.8%); }
+  60% { transform: translate(2.2%, -0.8%); }
+  70% { transform: translate(-2.2%, 1.2%); }
+  80% { transform: translate(1.8%, 0.8%); }
+  90% { transform: translate(-0.8%, -1.8%); }
+}
+
+/* Very slow breathing scale keyframe for the Hero artwork */
+@keyframes hero-artwork-drift {
+  0%, 100% { transform: scale(1.02) translate(0px, 0px) rotate(0deg); }
+  50% { transform: scale(1.045) translate(6px, -4px) rotate(0.4deg); }
+}
+
 /* ═══════════════════════════════════════════════════
    Utility Classes
    ═══════════════════════════════════════════════════ */
@@ -227,6 +247,26 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 1;
+  }
+
+  .animated-grain {
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    opacity: 0.035;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 5;
+    animation: animated-grain 0.6s steps(6) infinite;
+    will-change: transform;
+  }
+
+  .hero-artwork-drift {
+    animation: hero-artwork-drift 26s ease-in-out infinite;
+    will-change: transform;
   }
 
   /* Atmospheric drift animations — apply to environmental elements */

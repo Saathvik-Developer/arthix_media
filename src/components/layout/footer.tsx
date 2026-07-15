@@ -1,23 +1,57 @@
 import Image from "next/image";
 import { NAV_LINKS, CONTACT } from "@/lib/constants";
 import { Mail, Phone } from "lucide-react";
+import { GrainLayer } from "@/components/atmosphere/grain-layer";
+import { AmbientLight } from "@/components/atmosphere/ambient-light";
+
+// ── Atmosphere: Quiet Signature ────────────────────────────────
+function FooterAtmosphere() {
+  return (
+    <>
+      {/* Minimal grain — dignified close */}
+      <GrainLayer opacity={0.02} blendMode="soft-light" frequency={0.8} />
+
+      {/* Fading warm glow from contact section — gentle transition */}
+      <AmbientLight color="orange" size={700} opacity={0.022} top="-10%" left="40%" />
+
+      {/* Architectural top divider — already a border-t but reinforced with glow */}
+      <div
+        className="absolute inset-x-0 top-0 h-px"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 15%, rgba(255, 130, 60, 0.05) 40%, rgba(255,255,255,0.03) 50%, rgba(255, 130, 60, 0.05) 60%, transparent 85%)",
+        }}
+      />
+    </>
+  );
+}
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.04] bg-bg-primary" role="contentinfo">
-      <div className="max-content container-padding py-16 md:py-20">
+    <footer className="relative border-t border-white/[0.04] bg-bg-primary overflow-hidden" role="contentinfo">
+      {/* Atmospheric background */}
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <FooterAtmosphere />
+      </div>
+
+      <div className="max-content container-padding relative z-10 py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Image
-              src="/logo.png"
-              alt="Arthix Media Works"
-              width={160}
-              height={55}
-              className="h-12 w-auto"
-            />
+            <a href="#" aria-label="Arthix Media Works — Scroll to top" className="inline-flex items-center gap-3.5 transition-opacity hover:opacity-80">
+              <Image
+                src="/logo.png"
+                alt="Arthix Logo"
+                width={180}
+                height={62}
+                className="h-14 w-auto"
+              />
+              <span className="font-heading text-xl font-bold tracking-[-0.03em] text-text-primary md:text-2xl">
+                Arthix<span className="ml-2 font-normal tracking-[0.02em] text-text-muted">Media Works</span>
+              </span>
+            </a>
             <p className="mt-5 max-w-sm text-sm leading-[1.7] text-text-muted">
               We help businesses grow through strategic branding, content
               creation, social media marketing, and performance marketing.
@@ -70,7 +104,6 @@ export function Footer() {
               </li>
             </ul>
 
-            {/* Social Links */}
             <div className="mt-8">
               <h3 className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-text-disabled">
                 Follow Us

@@ -4,11 +4,47 @@ import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { GlowCard } from "@/components/ui/glow-card";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { GrainLayer } from "@/components/atmosphere/grain-layer";
+import { AmbientLight } from "@/components/atmosphere/ambient-light";
+import { GlassPanel } from "@/components/atmosphere/glass-panel";
 import { DIFFERENTIATORS } from "@/lib/constants";
+
+// ── Atmosphere: Confidence ─────────────────────────────────────
+const WhyChooseAtmosphere = () => (
+  <>
+    <GrainLayer opacity={0.028} blendMode="soft-light" />
+
+    {/* Balanced dual lighting — orange lower-left, violet upper-right */}
+    <AmbientLight color="orange" size={600} opacity={0.032} top="75%" left="12%" />
+    <AmbientLight color="violet" size={550} opacity={0.024} top="10%" right="10%" />
+
+    {/* Single large glass panel — behind the grid, logo lobe-left shape */}
+    <GlassPanel
+      shape="lobe-left"
+      tint="neutral"
+      opacity={0.009}
+      blur={80}
+      animate="b"
+      className="absolute"
+      style={{
+        top: "15%",
+        left: "-8%",
+        width: "clamp(300px, 36vw, 560px)",
+        height: "clamp(280px, 42vh, 540px)",
+      }}
+    />
+
+    {/* Thin architectural top divider */}
+    <div
+      className="absolute inset-x-0 top-0 h-px"
+      style={{ background: "linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.04) 50%, transparent 90%)" }}
+    />
+  </>
+);
 
 export function WhyChoose() {
   return (
-    <SectionWrapper id="why-arthix">
+    <SectionWrapper id="why-arthix" atmosphere={<WhyChooseAtmosphere />}>
       <RevealOnScroll>
         <SectionHeading
           title="Why Choose Arthix"

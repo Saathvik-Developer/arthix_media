@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 interface SectionWrapperProps {
   id?: string;
   className?: string;
+  style?: React.CSSProperties;
   children: React.ReactNode;
   /** Atmospheric background layer — rendered behind content at z-0 */
   atmosphere?: React.ReactNode;
@@ -13,6 +14,7 @@ interface SectionWrapperProps {
 export function SectionWrapper({
   id,
   className,
+  style,
   children,
   atmosphere,
   noise = false,
@@ -25,6 +27,7 @@ export function SectionWrapper({
         noise && "noise",
         className
       )}
+      style={style}
     >
       {/* Atmospheric background layer — always behind content */}
       {atmosphere && (

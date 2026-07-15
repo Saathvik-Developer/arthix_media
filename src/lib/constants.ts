@@ -366,9 +366,9 @@ export const CONTACT = {
   phoneRaw: "919398098710",
   email: "arthixmediaworks@gmail.com",
   social: {
-    instagram: "#",
-    linkedin: "#",
-    facebook: "#",
+    instagram: "https://www.instagram.com/arthixmedia",
+
+
   },
 } as const;
 

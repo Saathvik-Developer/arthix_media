@@ -35,7 +35,10 @@ export function SocialProof() {
   return (
     <SectionWrapper
       id="trust"
-      className="border-y border-white/[0.04] py-16 md:py-20 lg:py-24 !section-padding:none"
+      className="z-10 border-y border-white/[0.04] py-16 md:py-20 lg:py-24 !section-padding:none"
+      style={{
+        background: "linear-gradient(to bottom, transparent 0%, #080808 25%, #080808 75%, transparent 100%)",
+      }}
       atmosphere={<SocialProofAtmosphere />}
     >
       <RevealOnScroll animation="fade-in">

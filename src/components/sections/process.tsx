@@ -5,15 +5,76 @@ import { motion, useInView } from "framer-motion";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { GrainLayer } from "@/components/atmosphere/grain-layer";
+import { AmbientLight } from "@/components/atmosphere/ambient-light";
 import { PROCESS_STEPS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+
+// ── Atmosphere: Vertical Rhythm ────────────────────────────────
+const ProcessAtmosphere = () => (
+  <>
+    <GrainLayer opacity={0.032} blendMode="soft-light" frequency={0.78} />
+
+    {/* Vertical warm light column — follows the timeline axis */}
+    <div
+      className="atm-breathe-light absolute"
+      style={{
+        top: "10%",
+        bottom: "10%",
+        left: "50%",
+        width: "clamp(80px, 8vw, 140px)",
+        transform: "translateX(-50%)",
+        background:
+          "linear-gradient(to bottom, transparent, rgba(255, 122, 69, 0.028) 25%, rgba(255, 122, 69, 0.038) 50%, rgba(255, 122, 69, 0.028) 75%, transparent)",
+        filter: "blur(30px)",
+      }}
+    />
+
+    {/* Sculptural violet form — left of timeline */}
+    <div
+      className="atm-drift-b absolute"
+      style={{
+        top: "20%",
+        left: "-6%",
+        width: "clamp(200px, 22vw, 340px)",
+        height: "clamp(350px, 55vh, 560px)",
+        filter: "blur(80px)",
+        opacity: 0.028,
+      }}
+    >
+      <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "100%", overflow: "visible" }}>
+        <path
+          d="M80,500 C100,380 80,260 120,160 C160,60 240,0 300,20 C360,40 380,140 360,240 C340,340 280,400 260,480 C240,560 180,600 120,580 Z"
+          fill="rgba(150, 90, 255, 1)"
+        />
+      </svg>
+    </div>
+
+    {/* Warm ambient — right side */}
+    <AmbientLight color="orange" size={500} opacity={0.025} top="50%" right="5%" />
+
+    {/* Architectural vertical accents — subtle rhythm lines */}
+    <div
+      className="absolute"
+      style={{
+        top: 0,
+        bottom: 0,
+        left: "calc(50% - 1px)",
+        width: "1px",
+        background:
+          "linear-gradient(to bottom, transparent 5%, rgba(255,255,255,0.03) 20%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.03) 80%, transparent 95%)",
+        pointerEvents: "none",
+      }}
+    />
+  </>
+);
 
 export function Process() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
-    <SectionWrapper id="process" noise>
+    <SectionWrapper id="process" atmosphere={<ProcessAtmosphere />}>
       <RevealOnScroll>
         <SectionHeading
           title="How We Work"
@@ -25,7 +86,6 @@ export function Process() {
         {/* Desktop Timeline */}
         <div className="hidden lg:block">
           <div className="relative">
-            {/* Connecting Line */}
             <div className="absolute top-12 right-0 left-0 h-px bg-white/[0.06]">
               <motion.div
                 className="h-full bg-white/[0.15]"
@@ -48,7 +108,6 @@ export function Process() {
                     ease: [0.22, 1, 0.36, 1] as const,
                   }}
                 >
-                  {/* Step Circle */}
                   <div
                     className={cn(
                       "relative z-10 flex size-24 flex-col items-center justify-center rounded-full",
@@ -62,8 +121,6 @@ export function Process() {
                       0{step.step}
                     </span>
                   </div>
-
-                  {/* Step Content */}
                   <h3 className="mt-6 text-base font-semibold text-text-primary">
                     {step.title}
                   </h3>
@@ -86,12 +143,9 @@ export function Process() {
                 delay={index * 0.08}
               >
                 <div className="relative">
-                  {/* Step Dot */}
                   <div className="absolute -left-[41px] flex size-6 items-center justify-center rounded-full border border-white/[0.1] bg-bg-primary">
                     <div className="size-1.5 rounded-full bg-accent-orange" />
                   </div>
-
-                  {/* Content */}
                   <div className="rounded-2xl border border-white/[0.04] bg-bg-secondary p-5">
                     <div className="flex items-center gap-3">
                       <div className="flex size-10 items-center justify-center rounded-xl bg-white/[0.04]">

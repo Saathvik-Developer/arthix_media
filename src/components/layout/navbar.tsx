@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Menu } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
 import { useScrollPosition } from "@/hooks/use-scroll-position";
@@ -38,17 +38,30 @@ export function Navbar() {
         {/* Logo */}
         <a
           href="#"
-          className="relative z-10 flex items-center gap-2"
+          className="relative z-10 flex items-center transition-transform duration-200 hover:scale-[1.02]"
           aria-label="Arthix Media Works — Home"
         >
           <Image
             src="/logo.png"
-            alt="Arthix Media Works"
-            width={140}
-            height={48}
-            className="h-10 w-auto md:h-12"
+            alt="Arthix Logo"
+            width={180}
+            height={62}
+            className="h-14 w-auto md:h-16"
             priority
           />
+          <AnimatePresence>
+            {!isScrolled && (
+              <motion.span
+                initial={{ opacity: 0, width: 0, marginLeft: 0 }}
+                animate={{ opacity: 1, width: "auto", marginLeft: 14 }}
+                exit={{ opacity: 0, width: 0, marginLeft: 0 }}
+                transition={{ duration: 0.35, ease: "easeInOut" }}
+                className="overflow-hidden whitespace-nowrap font-heading text-xl font-bold tracking-[-0.03em] text-text-primary md:text-2xl"
+              >
+                Arthix<span className="ml-2 font-normal tracking-[0.02em] text-text-muted">Media Works</span>
+              </motion.span>
+            )}
+          </AnimatePresence>
         </a>
 
         {/* Desktop Navigation */}
