@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-starting-style (&[data-starting-style]);
+@custom-variant data-ending-style (&[data-ending-style]);
+
+/* ═══════════════════════════════════════════════════
+   ARTHIX MEDIA WORKS — Design System v2.0
+   Monochrome Editorial Luxury
+   ═══════════════════════════════════════════════════ */
+
+@theme inline {
+  /* Fonts */
+  --font-heading: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-ibm-plex-sans);
+
+  /* Brand Colors — Monochrome + Sparse Accent */
+  --color-accent-orange: #FF7A45;
+  --color-accent-purple: #B66DFF;
+
+  /* Background hierarchy — Pure neutral near-blacks */
+  --color-bg-primary: #080808;
+  --color-bg-secondary: #101010;
+  --color-bg-surface: #141414;
+  --color-bg-elevated: #1A1A1A;
+
+  /* Text hierarchy — Neutral greys */
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #B3B3B3;
+  --color-text-muted: #737373;
+  --color-text-disabled: #525252;
+
+  /* shadcn token overrides */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 62.4375rem;
+}
+
+/* ═══════════════════════════════════════════════════
+   Dark Theme — Monochrome (always-on)
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --background: #080808;
+  --foreground: #FAFAFA;
+  --card: #101010;
+  --card-foreground: #FAFAFA;
+  --popover: #141414;
+  --popover-foreground: #FAFAFA;
+  --primary: #FF7A45;
+  --primary-foreground: #080808;
+  --secondary: #141414;
+  --secondary-foreground: #B3B3B3;
+  --muted: #1A1A1A;
+  --muted-foreground: #737373;
+  --accent: #1A1A1A;
+  --accent-foreground: #B3B3B3;
+  --destructive: #FF4D4D;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #FF7A45;
+  --radius: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════
+   Base Layer
+   ═══════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    background: rgba(255, 122, 69, 0.25);
+    color: #FAFAFA;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF7A45;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1A1A1A;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #333333;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   Environmental Animation Keyframes
+   All use transform/opacity only — GPU composited
+   Loops are 15–30s — imperceptibly slow
+   ═══════════════════════════════════════════════════ */
+
+/* Gentle positional drift for ribbons and glass shapes */
+@keyframes atm-drift-a {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  33%  { transform: translate(12px, -8px) rotate(0.8deg); }
+  66%  { transform: translate(-8px, 6px) rotate(-0.5deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes atm-drift-b {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  40%  { transform: translate(-10px, 10px) rotate(-0.6deg); }
+  70%  { transform: translate(6px, -5px) rotate(0.4deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+/* Slow scale breathing — light pulsing */
+@keyframes atm-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.04); }
+}
+
+@keyframes atm-breathe-light {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Imperceptible rotation — glass panels */
+@keyframes atm-rotate-slow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Shimmer — thin highlight lines */
+@keyframes atm-shimmer {
+  0%   { opacity: 0; transform: translateX(-100%); }
+  50%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+/* Floating upward — dust particles */
+@keyframes atm-float-up {
+  0%   { transform: translateY(0px) translateX(0px); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(-60px) translateX(8px); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════
+   Utility Classes
+   ═══════════════════════════════════════════════════ */
+
+@layer utilities {
+  .text-accent {
+    color: #FF7A45;
+  }
+
+  .glass {
+    background: rgba(8, 8, 8, 0.75);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Film grain — base noise texture */
+  .noise {
+    position: relative;
+  }
+
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Atmospheric drift animations — apply to environmental elements */
+  .atm-drift-a {
+    animation: atm-drift-a 22s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .atm-drift-b {
+    animation: atm-drift-b 28s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .atm-breathe {
+    animation: atm-breathe 16s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .atm-breathe-light {
+    animation: atm-breathe-light 12s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .atm-rotate-slow {
+    animation: atm-rotate-slow 45s linear infinite;
+    will-change: transform;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-36 xl:py-44;
+  }
+
+  .container-padding {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .max-content {
+    @apply mx-auto max-w-[1400px];
+  }
+
+  .max-readable {
+    @apply mx-auto max-w-[720px];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .font-number {
+    font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   Reduced Motion — Disable all environmental animation
+   ═══════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .atm-drift-a,
+  .atm-drift-b,
+  .atm-breathe,
+  .atm-breathe-light,
+  .atm-rotate-slow {
+    animation: none !important;
+  }
+}
