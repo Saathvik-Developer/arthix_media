@@ -1,11 +1,6 @@
-/**
- * GlassPanel — Oversized frosted glass-inspired environmental shapes.
- * These are NOT UI cards. They exist purely as atmospheric depth elements,
- * abstracted from the logo's sculptural tri-lobe silhouette.
- *
- * Opacity: 0.005–0.015. Blur: 40–90px.
- * The visitor should feel spatial depth, not see glass panels.
- */
+"use client";
+
+import { useEffect, useState } from "react";
 
 interface GlassPanelProps {
   /** Border radius preset — organic shapes inspired by logo silhouette */
@@ -50,8 +45,21 @@ export function GlassPanel({
   className,
   style,
 }: GlassPanelProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile, { passive: true });
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   const animClass =
-    animate === "a"
+    isMobile
+      ? undefined // Disable animation on mobile
+      : animate === "a"
       ? "atm-drift-a"
       : animate === "b"
         ? "atm-drift-b"
@@ -59,14 +67,17 @@ export function GlassPanel({
           ? "atm-breathe"
           : undefined;
 
+  const adjustedBlur = isMobile ? Math.min(blur / 3, 20) : blur;
+  const adjustedOpacity = isMobile ? opacity * 0.5 : opacity;
+
   return (
     <div
       className={[animClass, className].filter(Boolean).join(" ")}
       style={{
         background: TINTS[tint],
         borderRadius: SHAPES[shape],
-        filter: `blur(${blur}px)`,
-        opacity,
+        filter: adjustedBlur > 0 ? `blur(${adjustedBlur}px)` : undefined,
+        opacity: adjustedOpacity,
         ...style,
       }}
       aria-hidden="true"

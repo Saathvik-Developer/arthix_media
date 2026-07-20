@@ -29,9 +29,6 @@ export function FAQ() {
     <SectionWrapper
       id="faq"
       className="z-10"
-      style={{
-        background: "linear-gradient(to bottom, transparent 0%, #080808 20%, #080808 80%, transparent 100%)",
-      }}
       atmosphere={<FAQAtmosphere />}
     >
       <RevealOnScroll>
@@ -48,9 +45,9 @@ export function FAQ() {
               <AccordionItem
                 key={index}
                 value={`faq-${index}`}
-                className="rounded-2xl border border-white/[0.06] bg-bg-secondary px-6 data-[state=open]:border-white/[0.12] data-[state=open]:bg-bg-secondary"
+                className="rounded-2xl border border-white/[0.06] bg-bg-secondary px-6 data-open:border-white/[0.12] data-open:bg-bg-secondary"
               >
-                <AccordionTrigger className="py-5 text-left text-base font-medium text-text-primary hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                <AccordionTrigger className="py-5 text-left text-base font-medium text-text-primary hover:no-underline">
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-sm leading-[1.7] text-text-muted">

@@ -126,6 +126,7 @@ export function Navbar() {
                     href="#contact"
                     size="lg"
                     className="w-full"
+                    onClick={() => setIsOpen(false)}
                   >
                     Get in Touch
                   </MagneticButton>

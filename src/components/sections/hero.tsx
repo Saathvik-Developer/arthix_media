@@ -107,12 +107,6 @@ export function Hero() {
           <ChevronDown className="size-5 text-text-disabled" />
         </motion.div>
       </motion.div>
-
-      {/* Bottom gradient fade for seamless section transition */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-bg-primary via-bg-primary/60 to-transparent"
-        aria-hidden="true"
-      />
     </section>
   );
 }

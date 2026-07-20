@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 // ─── Drifting Dust Particle System ──────────────────────────────
 interface Particle {
@@ -33,6 +34,7 @@ function createParticle(width: number, height: number): Particle {
 export function PersistentBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useMediaQuery("(max-width: 768px)");
   const [isMounted, setIsMounted] = useState(false);
 
   // Hook up Framer Motion scroll tracking
@@ -54,9 +56,9 @@ export function PersistentBackground() {
   const scaleLeft = useTransform(smoothScrollProgress, [0, 0.25, 0.5, 0.8, 1], [1.02, 1.12, 1.2, 1.25, 1.3]);
   const scaleRight = useTransform(smoothScrollProgress, [0, 0.25, 0.5, 0.8, 1], [1.02, 1.12, 1.2, 1.25, 1.3]);
 
-  // 3. Opacity (Hero starts prominent, fades down to frame content)
-  const opacityLeft = useTransform(smoothScrollProgress, [0, 0.18, 0.45, 0.75, 1], [0.98, 0.65, 0.45, 0.32, 0.22]);
-  const opacityRight = useTransform(smoothScrollProgress, [0, 0.18, 0.45, 0.75, 1], [0.98, 0.65, 0.45, 0.32, 0.22]);
+  // 3. Opacity (Hero starts prominent, fades down gradually, dissolving completely by mid-page)
+  const opacityLeft = useTransform(smoothScrollProgress, [0, 0.12, 0.28, 0.48], [0.98, 0.75, 0.35, 0]);
+  const opacityRight = useTransform(smoothScrollProgress, [0, 0.12, 0.28, 0.48], [0.98, 0.75, 0.35, 0]);
 
   // 4. Progressive Blur
   const blurVal = useTransform(smoothScrollProgress, [0, 0.25, 0.5, 0.8, 1], ["0px", "6px", "14px", "22px", "28px"]);
@@ -67,7 +69,7 @@ export function PersistentBackground() {
 
   // Global Floating Dust Particles
   useEffect(() => {
-    if (prefersReducedMotion || !isMounted) return;
+    if (prefersReducedMotion || isMobile || !isMounted) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -129,10 +131,55 @@ export function PersistentBackground() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [prefersReducedMotion, isMounted]);
+  }, [prefersReducedMotion, isMobile, isMounted]);
 
   if (!isMounted) {
     return <div className="fixed inset-0 z-0 bg-[#080808]" />;
+  }
+
+  // Adaptive Performance: Serve static, lightweight background for mobile devices
+  if (isMobile) {
+    return (
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        {/* Solid base */}
+        <div className="absolute inset-0 bg-[#080808]" />
+
+        {/* Simplified Background Image (Only opacity transform, no scale/parallax) */}
+        <motion.div
+          className="absolute inset-0 select-none"
+          style={{ opacity: opacityLeft }}
+        >
+          <Image
+            src="/hero-bg.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-center"
+            style={{
+              maskImage: "radial-gradient(circle at center, black 30%, rgba(0,0,0,0.85) 55%, transparent 85%)",
+              WebkitMaskImage: "radial-gradient(circle at center, black 30%, rgba(0,0,0,0.85) 55%, transparent 85%)"
+            }}
+          />
+        </motion.div>
+
+        {/* Edge-blending gradients */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808] opacity-55" />
+
+        {/* Static film grain (animation disabled via CSS) */}
+        <div className="animated-grain" />
+
+        {/* Simplified Paper/Canvas Texture (Less octaves, reduced opacity) */}
+        <div
+          className="absolute inset-0 mix-blend-soft-light"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.012'/%3E%3C/svg%3E\")",
+            opacity: 0.3,
+          }}
+        />
+      </div>
+    );
   }
 
   return (

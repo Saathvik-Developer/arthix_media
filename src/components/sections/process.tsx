@@ -143,7 +143,7 @@ export function Process() {
                 delay={index * 0.08}
               >
                 <div className="relative">
-                  <div className="absolute -left-[41px] flex size-6 items-center justify-center rounded-full border border-white/[0.1] bg-bg-primary">
+                  <div className="absolute -left-[44px] flex size-6 items-center justify-center rounded-full border border-white/[0.1] bg-bg-primary">
                     <div className="size-1.5 rounded-full bg-accent-orange" />
                   </div>
                   <div className="rounded-2xl border border-white/[0.04] bg-bg-secondary p-5">

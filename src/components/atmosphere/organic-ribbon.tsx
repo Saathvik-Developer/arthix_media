@@ -1,16 +1,11 @@
-/**
- * OrganicRibbon — SVG flowing ribbon forms abstracted from the Arthix logo's
- * organic coral-like tendrils and layered sculptural silhouettes.
- *
- * Rendered at 2–5% opacity with heavy blur. Slowly drifts via CSS animation.
- * The visitor should never consciously recognize these forms — they exist
- * purely to create atmospheric depth.
- */
+"use client";
+
+import { useEffect, useState } from "react";
 
 interface OrganicRibbonProps {
   /** Preset shape variant — each abstracts a different logo motif */
   variant?: "ascending" | "flowing" | "spreading" | "curling" | "wave";
-  /** CSS color value — should be a brand accent at very low opacity */
+  /** CSS color value — should be brand accent at very low opacity */
   color?: string;
   /** Overall opacity of the element */
   opacity?: number;
@@ -53,19 +48,35 @@ export function OrganicRibbon({
   className,
   style,
 }: OrganicRibbonProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile, { passive: true });
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   const animClass =
-    animate === "a"
+    isMobile
+      ? undefined // Disable animation on mobile
+      : animate === "a"
       ? "atm-drift-a"
       : animate === "b"
         ? "atm-drift-b"
         : undefined;
 
+  const adjustedBlur = isMobile ? Math.min(blur / 3, 25) : blur;
+  const adjustedOpacity = isMobile ? opacity * 0.5 : opacity;
+
   return (
     <div
       className={[animClass, className].filter(Boolean).join(" ")}
       style={{
-        filter: `blur(${blur}px)`,
-        opacity,
+        filter: adjustedBlur > 0 ? `blur(${adjustedBlur}px)` : undefined,
+        opacity: adjustedOpacity,
         ...style,
       }}
       aria-hidden="true"

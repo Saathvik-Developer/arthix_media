@@ -25,7 +25,7 @@ export function CursorSpotlight() {
     const handleMouseMove = (e: MouseEvent) => {
       positionRef.current = {
         x: e.clientX - 300,
-        y: e.clientY + window.scrollY - 300,
+        y: e.clientY - 300,
       };
       cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(updatePosition);

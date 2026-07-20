@@ -62,7 +62,7 @@ export function MagneticButton({
 
   const Component = href ? "a" : "button";
   const linkProps = href
-    ? { href, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
+    ? { href, onClick, ...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
     : { type: "button" as const, onClick };
 
   return (

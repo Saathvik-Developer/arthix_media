@@ -117,14 +117,6 @@ export function HeroBackground() {
             "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 40%, rgba(8, 8, 8, 0.15) 72%, rgba(8, 8, 8, 0.8) 100%)",
         }}
       />
-
-      {/* Bottom transition blend */}
-      <div
-        className="absolute inset-x-0 bottom-0 z-[9] h-48 pointer-events-none"
-        style={{
-          background: "linear-gradient(to top, #080808 0%, rgba(8,8,8,0.5) 45%, transparent 100%)",
-        }}
-      />
     </div>
   );
 }

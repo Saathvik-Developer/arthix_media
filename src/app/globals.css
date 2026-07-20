@@ -348,3 +348,31 @@
     animation: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════
+   Mobile Viewport Optimizations (Low Performance Mode)
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Disable expensive animated grain overlays */
+  .animated-grain {
+    animation: none !important;
+    opacity: 0.018 !important; /* reduce opacity to fit static texture balance */
+  }
+
+  /* Replace backdrop filter glass blur with static opacity */
+  .glass {
+    background: rgba(14, 14, 14, 0.95) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Disable continuous environmental drift animations */
+  .atm-drift-a,
+  .atm-drift-b,
+  .atm-breathe,
+  .atm-breathe-light,
+  .atm-rotate-slow {
+    animation: none !important;
+  }
+}
