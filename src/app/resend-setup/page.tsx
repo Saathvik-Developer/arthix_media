@@ -18,12 +18,13 @@ import {
   Sparkles,
   Info,
   BookOpen,
-  Terminal,
   Globe,
   Layers,
   FileCode2,
   Lock,
-  ArrowRight
+  ArrowRight,
+  LogIn,
+  Zap
 } from "lucide-react";
 
 export default function ResendSetupPage() {
@@ -157,9 +158,9 @@ await resend.emails.send({
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 sm:p-5 flex items-start gap-4 text-amber-200 shadow-lg backdrop-blur-md">
           <ShieldAlert className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1 text-sm sm:text-base">
-            <h3 className="font-semibold text-amber-300">Temporary Client Onboarding Route</h3>
+            <h3 className="font-semibold text-amber-300">Temporary Client Onboarding Helper</h3>
             <p className="text-amber-200/90 text-sm">
-              This page guides you through creating your Resend API Key and automatically updates your website environment. You can bookmark or remove this route once your key is configured.
+              Use this page to log into Resend, generate your API Key, and save it directly to the website environment.
             </p>
           </div>
         </div>
@@ -168,14 +169,53 @@ await resend.emails.send({
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 text-xs sm:text-sm font-medium">
             <Sparkles className="w-4 h-4" />
-            Client Setup & Resend Documentation
+            Client Setup Portal
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
-            Resend API Key & Email Workflow
+            Resend Email Setup & API Configuration
           </h1>
           <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto">
-            Connect your Resend account to deliver website lead notifications directly to your inbox.
+            Connect your Resend account so all website contact inquiries deliver straight to your inbox.
           </p>
+        </div>
+
+        {/* Prominent Direct Resend Links Bar */}
+        <div className="rounded-2xl border border-zinc-800 bg-gradient-to-r from-zinc-900/90 via-zinc-900/50 to-zinc-900/90 p-5 sm:p-6 backdrop-blur-xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400 shrink-0">
+              <Globe className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                Official Resend Links
+              </h2>
+              <p className="text-xs text-zinc-400">Click below to open Resend directly in a new tab</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+            <a
+              href="https://resend.com/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-4 py-2.5 rounded-xl transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+            >
+              <LogIn className="w-4 h-4 text-orange-400" />
+              Log In to Resend
+              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+            </a>
+
+            <a
+              href="https://resend.com/api-keys"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-zinc-950 bg-gradient-to-r from-orange-400 to-amber-400 hover:from-orange-500 hover:to-amber-500 px-4 py-2.5 rounded-xl transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+            >
+              <KeyRound className="w-4 h-4" />
+              Direct to API Keys Page
+              <ExternalLink className="w-3.5 h-3.5 text-zinc-950/70" />
+            </a>
+          </div>
         </div>
 
         {/* Current System Status Bar */}
@@ -233,7 +273,7 @@ await resend.emails.send({
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            2. Step-by-Step Resend Guide (Docs)
+            2. Google Login & API Key Guide
           </button>
 
           <button
@@ -252,16 +292,61 @@ await resend.emails.send({
         {/* TAB 1: FORM & LIVE TEST */}
         {activeTab === "form" && (
           <div className="space-y-6">
+            
+            {/* Quick 4-Step Summary Cards for Google Login */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 space-y-2">
+                <span className="w-7 h-7 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center text-xs">
+                  01
+                </span>
+                <h4 className="text-sm font-bold text-white">Log in with Google</h4>
+                <p className="text-xs text-zinc-400">
+                  Open <a href="https://resend.com/login" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline">resend.com/login</a> and click <strong>Continue with Google</strong>.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 space-y-2">
+                <span className="w-7 h-7 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center text-xs">
+                  02
+                </span>
+                <h4 className="text-sm font-bold text-white">Open API Keys Page</h4>
+                <p className="text-xs text-zinc-400">
+                  Click <a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer" className="text-orange-400 underline">API Keys</a> in the left sidebar menu.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 space-y-2">
+                <span className="w-7 h-7 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center text-xs">
+                  03
+                </span>
+                <h4 className="text-sm font-bold text-white">Create Key</h4>
+                <p className="text-xs text-zinc-400">
+                  Click <strong>Create API Key</strong>, name it <code className="text-zinc-300">Arthix</code>, and select <strong>Full Access</strong>.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 space-y-2">
+                <span className="w-7 h-7 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center text-xs">
+                  04
+                </span>
+                <h4 className="text-sm font-bold text-white">Paste & Save Below</h4>
+                <p className="text-xs text-zinc-400">
+                  Copy the <code className="text-zinc-300">re_...</code> key and paste it in the form below.
+                </p>
+              </div>
+            </div>
+
+            {/* Main Interactive Form */}
             <div className="rounded-2xl border border-orange-500/30 bg-gradient-to-b from-zinc-900 to-zinc-950 p-6 sm:p-10 shadow-2xl relative overflow-hidden space-y-6">
               <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
 
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
                   <KeyRound className="w-6 h-6 text-orange-400" />
-                  Enter Resend API Key & Target Email
+                  Save & Apply Your Resend API Key
                 </h2>
                 <p className="text-sm text-zinc-400 mt-1">
-                  Pasting your API Key here will automatically test the connection and save it directly into the website runtime.
+                  Pasting your API Key here will automatically test the connection and update your website environment.
                 </p>
               </div>
 
@@ -363,16 +448,16 @@ await resend.emails.send({
           </div>
         )}
 
-        {/* TAB 2: STEP-BY-STEP DOCUMENTATION GUIDE */}
+        {/* TAB 2: STEP-BY-STEP DOCUMENTATION GUIDE WITH GOOGLE LOGIN */}
         {activeTab === "docs" && (
           <div className="space-y-8">
             <div className="border-b border-zinc-800 pb-4">
               <h2 className="text-2xl font-bold text-white flex items-center gap-2">
                 <BookOpen className="w-6 h-6 text-orange-400" />
-                Resend Dashboard Setup Workflow (From Official Docs)
+                Detailed Setup Guide (Google Login & API Key)
               </h2>
               <p className="text-sm text-zinc-400 mt-1">
-                Follow these 5 easy steps to create your API key directly on Resend.com.
+                Follow these clean steps to log into Resend with your Google account and retrieve your API Key.
               </p>
             </div>
 
@@ -381,31 +466,32 @@ await resend.emails.send({
               
               {/* Step 1 Card */}
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-3">
                     <span className="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 font-extrabold flex items-center justify-center text-base border border-orange-500/30">
                       1
                     </span>
-                    <h3 className="text-lg font-bold text-white">Log in or Create a Resend Account</h3>
+                    <h3 className="text-lg font-bold text-white">Log in using Google OAuth</h3>
                   </div>
                   <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
-                    Free Tier: 3,000 emails/mo
+                    Free 3,000 Emails / Month
                   </span>
                 </div>
 
                 <p className="text-sm text-zinc-300 leading-relaxed">
-                  Go to <a href="https://resend.com/signup" target="_blank" rel="noreferrer" className="text-orange-400 underline font-semibold">resend.com/signup</a>. You can sign up using your email address, GitHub, or Google account.
+                  Click the button below to open the Resend login page. Click <strong>&quot;Continue with Google&quot;</strong> to sign in instantly with your Google email address.
                 </p>
 
                 <div className="p-4 rounded-xl border border-zinc-800/80 bg-zinc-950/80 flex items-center justify-between flex-wrap gap-3">
-                  <span className="text-xs text-zinc-400">Direct Link to Resend Dashboard:</span>
+                  <span className="text-xs text-zinc-400 font-medium">Direct Anchor Link to Resend Login:</span>
                   <a
-                    href="https://resend.com"
+                    href="https://resend.com/login"
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-3.5 py-2 rounded-lg transition-all"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-4 py-2.5 rounded-lg transition-all"
                   >
-                    Open Resend.com <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                    <LogIn className="w-4 h-4 text-orange-400" />
+                    Open Resend.com Login <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
                   </a>
                 </div>
               </div>
@@ -416,16 +502,26 @@ await resend.emails.send({
                   <span className="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 font-extrabold flex items-center justify-center text-base border border-orange-500/30">
                     2
                   </span>
-                  <h3 className="text-lg font-bold text-white">Navigate to API Keys Section</h3>
+                  <h3 className="text-lg font-bold text-white">Open the API Keys Page</h3>
                 </div>
 
                 <p className="text-sm text-zinc-300 leading-relaxed">
-                  Once logged into your dashboard, look at the left sidebar menu and click on <strong>API Keys</strong> (or go directly to <a href="https://resend.com/api-keys" target="_blank" rel="noreferrer" className="text-orange-400 underline">resend.com/api-keys</a>).
+                  Once logged into your dashboard, click on <strong>API Keys</strong> in the left sidebar menu (or click our direct anchor link below).
                 </p>
 
-                <div className="p-4 rounded-xl border border-zinc-800/80 bg-zinc-950/80 font-mono text-xs text-zinc-400 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span>Resend Dashboard <ArrowRight className="w-3 h-3 inline mx-1 text-zinc-500" /> Left Sidebar <ArrowRight className="w-3 h-3 inline mx-1 text-zinc-500" /> <strong>API Keys</strong></span>
+                <div className="p-4 rounded-xl border border-zinc-800/80 bg-zinc-950/80 flex items-center justify-between flex-wrap gap-3">
+                  <div className="font-mono text-xs text-zinc-400 flex items-center gap-2">
+                    <Globe className="w-4 h-4 text-orange-400 shrink-0" />
+                    <span>Dashboard <ArrowRight className="w-3 h-3 inline mx-1 text-zinc-500" /> Left Sidebar <ArrowRight className="w-3 h-3 inline mx-1 text-zinc-500" /> <strong>API Keys</strong></span>
+                  </div>
+                  <a
+                    href="https://resend.com/api-keys"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-zinc-950 bg-orange-400 hover:bg-orange-500 px-3.5 py-2 rounded-lg transition-all"
+                  >
+                    Go Directly to API Keys <ExternalLink className="w-3.5 h-3.5 text-zinc-950/70" />
+                  </a>
                 </div>
               </div>
 
@@ -439,16 +535,16 @@ await resend.emails.send({
                 </div>
 
                 <p className="text-sm text-zinc-300 leading-relaxed">
-                  Click the <strong>Create API Key</strong> button in the top right corner. A modal will pop up with configuration options:
+                  Click the <strong>Create API Key</strong> button in the top right corner. A modal will pop up:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                   <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950 space-y-2">
                     <span className="text-orange-400 font-bold uppercase tracking-wider block">1. Key Name</span>
-                    <p className="text-zinc-300">Enter a descriptive name up to 50 characters (e.g. <code className="text-orange-300 bg-zinc-900 px-1 py-0.5 rounded">Arthix Media Website</code>).</p>
+                    <p className="text-zinc-300">Enter a descriptive name (e.g. <code className="text-orange-300 bg-zinc-900 px-1 py-0.5 rounded">Arthix Media Website</code>).</p>
                   </div>
                   <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950 space-y-2">
-                    <span className="text-orange-400 font-bold uppercase tracking-wider block">2. Permissions</span>
+                    <span className="text-orange-400 font-bold uppercase tracking-wider block">2. Permission</span>
                     <p className="text-zinc-300">Select <strong>Full Access</strong> (recommended) or <strong>Sending Access</strong>.</p>
                   </div>
                 </div>
@@ -460,35 +556,21 @@ await resend.emails.send({
                   <span className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 font-extrabold flex items-center justify-center text-base border border-amber-500/30">
                     4
                   </span>
-                  <h3 className="text-lg font-bold text-amber-300">Copy Your Secret Key Immediately</h3>
+                  <h3 className="text-lg font-bold text-amber-300">Copy Secret Key & Save in Step 1</h3>
                 </div>
 
                 <p className="text-sm text-zinc-300 leading-relaxed">
-                  Click <strong>Add</strong>. Resend will display your new API Key (e.g. <code className="text-orange-300 font-mono">re_123456789_abcdef...</code>).
+                  Click <strong>Add</strong>. Resend will show your secret API key (starts with <code className="text-orange-300 font-mono">re_</code>). Copy it, switch to the <button onClick={() => setActiveTab("form")} className="text-orange-400 underline font-bold cursor-pointer">Save & Test API Key</button> tab, paste it, and save!
                 </p>
 
                 <div className="p-4 rounded-xl border border-amber-500/20 bg-zinc-950/90 text-xs text-amber-200/90 space-y-1">
                   <p className="font-bold text-amber-300 flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-amber-400" /> Security Notice from Resend Docs:
+                    <Lock className="w-4 h-4 text-amber-400" /> Security Tip:
                   </p>
                   <p>
-                    For security reasons, Resend will show you this secret key <strong>ONLY ONCE</strong>. Copy it right away before closing the window!
+                    Resend shows the key <strong>ONLY ONCE</strong> upon creation. Make sure to copy it right away!
                   </p>
                 </div>
-              </div>
-
-              {/* Step 5 Card */}
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 font-extrabold flex items-center justify-center text-base border border-orange-500/30">
-                    5
-                  </span>
-                  <h3 className="text-lg font-bold text-white">Paste in Step 1 Form & Test</h3>
-                </div>
-
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  Switch back to the <button onClick={() => setActiveTab("form")} className="text-orange-400 underline font-bold cursor-pointer">Save & Test API Key</button> tab on this page, paste your API Key starting with <code className="text-zinc-300">re_</code>, and click test!
-                </p>
               </div>
 
             </div>
